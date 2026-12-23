@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Eseguibile: server MCP su stdio per Claude Code (TiaAssistant.exe con opzione mcp) e riga di comando per le prove. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TiaAssistant</AssemblyName>
+    <RootNamespace>TiaAssistant.Server</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>1.0.0</Version>
+    <Product>TIA Assistant</Product>
+    <Company>SEID S.r.l.</Company>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <!-- Output fisso in bin\ alla radice: e' il percorso usato da .mcp.json -->
+    <OutputPath>..\..\bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TiaAssistant.Common\TiaAssistant.Common.csproj" />
+    <ProjectReference Include="..\TiaAssistant.Openness\TiaAssistant.Openness.csproj" />
+  </ItemGroup>
+
+</Project>

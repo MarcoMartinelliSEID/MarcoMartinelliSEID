@@ -1,0 +1,23 @@
+bin/
+obj/
+**/bin/
+**/obj/
+.vs/
+*.user
+
+# Dati di lavoro e log: locali, non versionati
+logs/
+workspace/export/
+workspace/backup/
+workspace/archive/
+workspace/src/*
+!workspace/src/README.md
+
+# Documentazione di progetto del cliente: riservata
+ProjectDocs/*
+!ProjectDocs/README.md
+
+.claude/settings.local.json
+
+# Token del bot Telegram: mai versionato
+config/telegram.json

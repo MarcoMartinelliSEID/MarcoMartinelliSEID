@@ -1,0 +1,74 @@
+{
+  "enabledMcpjsonServers": ["tia"],
+  "permissions": {
+    "allow": [
+      "mcp__tia__tia_status",
+      "mcp__tia__tia_connect",
+      "mcp__tia__tia_disconnect",
+      "mcp__tia__tia_list_plcs",
+      "mcp__tia__tia_list_program",
+      "mcp__tia__tia_list_tags",
+      "mcp__tia__tia_list_technology_objects",
+      "mcp__tia__tia_export",
+      "mcp__tia__log_event",
+      "mcp__tia__tia_compile"
+    ],
+    "ask": [
+      "mcp__tia__tia_import",
+      "mcp__tia__tia_delete",
+      "mcp__tia__tia_create_instance_db",
+      "mcp__tia__tia_create_technology_object",
+      "mcp__tia__tia_save_project",
+      "mcp__tia__tia_archive_project"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/Start-Bot.ps1", "timeout": 20 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hooks/Set-ClaudeState.ps1 -State working", "timeout": 10 }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hooks/Set-ClaudeState.ps1 -State waiting", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hooks/Set-ClaudeState.ps1 -State idle", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hooks/Set-ClaudeState.ps1 -State ended", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hooks/Log-FileChange.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

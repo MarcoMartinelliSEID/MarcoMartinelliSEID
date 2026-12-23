@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Accesso a TIA Portal tramite le API Openness V21 (solo .NET Framework 4.8). -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TiaAssistant.Openness</RootNamespace>
+    <!-- Cartella delle DLL Openness; sovrascrivibile con: dotnet build -p:TiaPublicApi="..." -->
+    <TiaPublicApi Condition="'$(TiaPublicApi)' == ''">C:\Program Files\Siemens\Automation\Portal V21\PublicAPI\V21\net48</TiaPublicApi>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TiaAssistant.Common\TiaAssistant.Common.csproj" />
+  </ItemGroup>
+
+  <!-- Private=false: le DLL Siemens NON vanno copiate nell'output, sono caricate a runtime dalla
+       cartella di installazione di TIA Portal (vedi OpennessResolver). -->
+  <ItemGroup>
+    <Reference Include="Siemens.Engineering.Base">
+      <HintPath>$(TiaPublicApi)\Siemens.Engineering.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Siemens.Engineering.Step7">
+      <HintPath>$(TiaPublicApi)\Siemens.Engineering.Step7.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

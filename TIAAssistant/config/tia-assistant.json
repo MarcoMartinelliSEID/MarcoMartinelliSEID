@@ -1,0 +1,7 @@
+{
+  "opennessFolder": "C:\\Program Files\\Siemens\\Automation\\Portal V21\\PublicAPI\\V21\\net48",
+  "defaultPlc": "",
+  "backupBeforeOverwrite": true,
+  "useTransactions": true,
+  "archiveExtension": ".zap21"
+}

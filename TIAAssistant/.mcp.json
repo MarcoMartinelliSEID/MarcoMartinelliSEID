@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tia": {
+      "type": "stdio",
+      "command": "bin/TiaAssistant.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
